@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {randomBytes,createCipheriv} from 'node:crypto';
+const data=readFileSync('private.json');
+JSON.parse(data);
+const key=randomBytes(16), iv=randomBytes(12);
+const cipher=createCipheriv('aes-128-gcm',key,iv);
+const payload=Buffer.concat([iv,cipher.update(data),cipher.final(),cipher.getAuthTag()]).toString('base64');
+const html=readFileSync('index.html','utf8');
+if(!/const sealed='[^']*'/.test(html)) throw Error('Missing payload');
+writeFileSync('key.txt',key.toString('hex').match(/.{4}/g).join('-'),{mode:0o600});
+writeFileSync('index.html',html.replace(/const sealed='[^']*'/,"const sealed='"+payload+"'"));
