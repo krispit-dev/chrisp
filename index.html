@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Cipher — persoonlijk profiel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060c14;color:#f2f7fa;font:16px/1.5 Arial,sans-serif;--a:#87efdc;--line:#22313e;--p:#aab8c6}main{width:min(86%,1180px);margin:auto}header,footer,.row,form,nav,.brand,button{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:92px;border-bottom:1px solid var(--line)}.brand{font-size:23px;letter-spacing:-1px;font-weight:bold;gap:12px}.mark{width:32px;height:32px;position:relative;transform:rotate(38deg)}.mark i{position:absolute;border:1.6px solid var(--a);border-radius:100%;height:100%;width:62%}.mark i:nth-child(2){left:19%}.mark i:last-child{right:0}
+small,footer,.tag{font:11px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--p)}.tag{display:flex;align-items:center;gap:10px}.tag:before{content:'';width:6px;height:6px;background:var(--a);border-radius:100%;box-shadow:0 0 12px var(--a)}
+section{position:relative;display:flex;align-items:center;min-height:clamp(530px,65vh,690px);padding:62px 0}.copy{width:52%;z-index:1}canvas{position:absolute;width:min(60%,680px);right:-5%;pointer-events:none;aspect-ratio:1}.label{color:var(--a);display:flex;gap:13px;align-items:center}.label:before{content:'';width:32px;height:1px;background:currentColor}h1{font:normal clamp(62px,7vw,107px)/.98 Georgia,serif;overflow-wrap:anywhere;letter-spacing:-.055em;margin:26px 0}em{color:var(--a);font-weight:normal}p{color:var(--p);max-width:460px;line-height:1.65;font-size:17px;margin:0 0 26px}form{background:#0d1824;border:1px solid #354858;border-radius:10px;max-width:462px;padding:6px;gap:10px}form:focus-within{border-color:var(--a)}input{background:none;border:0;outline:none;color:white;width:0;flex:1;font-size:16px;min-width:0}input::placeholder{color:#8f9eae}button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--a);color:#082024;border:0;padding:15px 19px;border-radius:6px;gap:12px}button:hover{filter:brightness(1.15)}form svg{width:21px;margin-left:10px;color:#92acbe}b{font:21px/1 Arial}#status{font-size:13px;color:var(--a);min-height:24px;margin-top:8px}#facts{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:30px 0}article{padding:0 15%;min-width:0}article:first-child{padding-left:0}article+article{border-left:1px solid var(--line)}strong{display:block;font:39px Georgia;letter-spacing:-1px}article span{display:block;color:var(--p);font-size:14px;margin-top:7px}.locked article{color:#637b8f;font-family:monospace}.locked strong{font:28px monospace;letter-spacing:3px}.locked article span{color:#53687d;letter-spacing:2px}footer{padding:25px 0;letter-spacing:1px;font-size:10px}nav{gap:26px;margin-top:35px}nav button,.plain{padding:10px 0;background:none;color:var(--p);border-radius:0}nav button[aria-pressed=true]{color:var(--a);box-shadow:0 2px var(--a)}details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-size:19px;list-style:none}summary:after{content:'+';float:right;color:var(--a)}details[open] summary:after{content:'−'}details p{max-width:740px;margin:14px 0 0}#profile{margin-bottom:50px}.row{justify-content:flex-start;gap:24px}[hidden]{display:none!important}
+@media(max-width:760px){header{height:68px}.brand{font-size:20px}.tag{font-size:9px}section{display:block;padding:0 0 14px;min-height:0}.copy{width:100%;position:relative}canvas{display:block;position:relative;width:min(89%,350px);margin:-15px auto -18px;right:auto}h1{font-size:clamp(32px,11vw,73px);margin:16px 0}p{font-size:15px;margin-bottom:18px}form button{padding:13px 10px;gap:6px}form{gap:6px}form svg{margin-left:3px}#facts{padding:19px 0}article{padding:0 8%}article span{font-size:12px}.locked article span{font-size:10px;letter-spacing:0}.locked strong{font-size:17px;letter-spacing:0}strong{font-size:clamp(19px,5vw,29px)}footer{font-size:8px}nav{gap:16px}}
+@media print{body{background:white;color:black;--p:#333;--a:#222;--line:#bbb}main{width:100%}header,canvas,nav,.row,footer,summary:after,#status{display:none}section{padding:0;min-height:0}.copy{width:100%}h1{font-size:32px;margin:8px 0}p,details p{font-size:10pt;line-height:1.3;max-width:none;margin:4px 0}details{padding:6px 0;break-inside:avoid}summary{font-size:12pt;font-weight:bold}#facts{padding:10px 0}strong{font-size:22px}}
+</style>
+<body class="locked"><main>
+<header><div class="brand"><div class="mark"><i></i><i></i><i></i></div>Cipher</div><div class="tag" id="state">Vergrendeld</div></header>
+<section><canvas aria-hidden="true"></canvas><div class="copy">
+<small class="label">Persoonlijk profiel</small>
+<h1>Versleuteld<br><em>profiel.</em></h1>
+<p id="intro">Gebruik je persoonlijke sleutel om het profiel te lezen.</p>
+<form><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="15" r="5"/><path d="M12 12 21 3m-4 4 3 3m-6 0 2 2"/></svg><input aria-label="Persoonlijke sleutel" type="password" placeholder="Jouw sleutel" autocomplete="off" required maxlength="100"><button>Ontgrendel <b>→</b></button></form>
+<div id="status" role="status"></div><div hidden class="row"><button id="print">Opslaan als PDF</button><button class="plain" id="lock">Vergrendel</button></div></div></section>
+<div id="facts"></div><div id="profile" hidden><nav></nav><div id="stories"></div></div>
+<footer><span>AES-GCM · 128 bit</span><span>Lokale ontsleuteling</span></footer></main>
+<script>
+const sealed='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'
+const $=q=>document.querySelector(q), field=$('input'),statusBox=$('#status'),canvas=$('canvas'),ctx=canvas.getContext('2d')
+let active=false,revision=0
+function draw(seed){
+canvas.width=canvas.height=1350
+ctx.scale(2.25,2.25)
+let s=1421,rand=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)
+const tau=2*Math.PI
+function glow(x,y,r,c){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
+glow(300,300,292,'#0c455c99')
+for(let i=0;i<1650;i++){let t=rand()*tau,r=Math.sqrt(rand())*298;dot(300+r*Math.cos(t),300+r*Math.sin(t),rand()**4*1.1+.2,'rgba(151,213,242,'+rand()*(1-r/315)+')')}
+ctx.translate(300,300)
+ctx.strokeStyle='#6dcdd73b';ctx.lineWidth=.65
+for(let r of [223,251]){ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.stroke()}
+for(let i=0;i<144;i++){ctx.rotate(tau/144);ctx.fillStyle='#91e5ec77';ctx.fillRect(246,0,i%6?3:9,.6)}
+ctx.rotate(.41)
+ctx.globalCompositeOperation='lighter'
+for(let j=1;j<=32;j++){
+let r=j*6.6,N=~~(2.7*r)
+for(let i=0;i<N;i++){
+let a=i*tau/N, x=.756*r*Math.cos(a),y=r*Math.sin(a)
+x+=17*Math.sin(y/75)+8*Math.cos(y/35+j*.055)
+y+=14*Math.cos(x/44+j*.07)+17*(1-j/32)
+let m=Math.hypot(x,y)
+if(m>216|| (a>1.32+j*.012&&a<1.38+j*.017&&j<21) || (j%7===0&&a>3&&a<4.2))continue
+let f=.48+.33*Math.sin(j*.29+a*3)+.19*rand()
+let v=rand(),off=(v**12*22+.6+seed%9*1.5)
+x+=(rand()-.5)*off;y+=(rand()-.5)*off
+dot(x,y,.51+rand()*.84,'rgba('+Math.floor(42+95*f)+','+Math.floor(122+124*f)+',224,'+(.34+.6*rand())*Math.min(1,(220-m)/22)+')')
+}}
+ctx.rotate(-.41)
+ctx.globalCompositeOperation='source-over'
+ctx.beginPath();ctx.ellipse(0,0,290,87,-.47,0,tau);ctx.strokeStyle='#91e0e57a';ctx.stroke()
+for(let [x,y] of [[-259,131],[259,-131],[-172,-183],[186,169],[-47,219],[84,-207]]){
+glow(x,y,18,'#70ffe588');dot(x,y,2.7,'#caffff');ctx.fillStyle='#abfbffbb';ctx.fillRect(x-9,y-.42,18,.84);ctx.fillRect(x-.42,y-9,.84,18)
+}
+}
+function node(tag,str){let n=document.createElement(tag);n.textContent=str;return n}
+function facts(items){$('#facts').replaceChildren(...items.map(([a,b])=>{let el=node('article','');el.append(node('strong',a),node('span',b));return el}))}
+function mix(){
+revision++;let n=1
+for(let c of field.value)n=Math.imul(n^c.charCodeAt(0),16777619)>>>0
+let code=len=>Array.from({length:len},()=> 'ABCDEFGHKLMNPQRTUVXZ023456789#%+'[(n=Math.imul(n,1664525)+1013904223>>>0)>>>27]).join('')
+facts(Array.from({length:3},()=>[code(6),code(10)]))
+$('#facts').ariaHidden='true'
+if(field.value){$('#intro').textContent=Array.from({length:6},()=>code(6)).join(' ')}
+else $('#intro').textContent='Gebruik je persoonlijke sleutel om het profiel te lezen.'
+statusBox.textContent=''
+let id=revision;requestAnimationFrame(()=>{if(id===revision&&!active)draw(field.value?n:0)})
+}
+field.oninput=mix;mix()
+function show(data){
+active=true;field.value='';$('form').hidden=true;statusBox.hidden=true
+document.body.className='';$('#state').textContent='Ontgrendeld'
+$('h1').replaceChildren('ICT &',node('br',''),node('em',data.title.split('& ')[1]))
+$('#intro').textContent=data.intro;facts(data.facts);$('#facts').removeAttribute('aria-hidden')
+$('.row').hidden=$('#profile').hidden=false
+function stories(rows,open){return rows.map(([a,b])=>{let d=node('details','');d.open=open;d.append(node('summary',a),node('p',b));return d})}
+for(let [label,rows] of data.sections){
+let b=node('button',label);$('nav').append(b)
+b.onclick=()=>{for(let item of $('nav').children)item.setAttribute('aria-pressed',String(item===b))
+$('#stories').replaceChildren(...stories(rows,false));$('details').open=true}
+}
+$('nav button').click()
+$('#print').onclick=()=>window.print()
+let saved
+window.onbeforeprint=()=>{saved=Array.from($('#stories').children);$('#stories').replaceChildren(...stories(data.sections.flatMap(s=>s[1]),true))}
+window.onafterprint=()=>{if(saved)$('#stories').replaceChildren(...saved)}
+draw(0)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let el of [$('.copy'),$('#facts'),canvas])el.animate([{opacity:.12,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)'}],{duration:620})
+}
+$('#lock').onclick=()=>location.reload()
+$('form').onsubmit=async e=>{
+e.preventDefault()
+if(!globalThis.crypto?.subtle){statusBox.textContent='Open het bestand lokaal of via HTTPS.';return}
+let id=revision,raw=field.value.replace(/[-\s]/g,'')
+try{
+if(!/^[a-f0-9]{32}$/i.test(raw))throw Error()
+let k=await crypto.subtle.importKey('raw',Uint8Array.from(raw.match(/../g),h=>parseInt(h,16)),'AES-GCM',false,['decrypt'])
+let bytes=Uint8Array.from(atob(sealed),c=>c.charCodeAt(0))
+let result=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12))
+if(id===revision&&!active)show(JSON.parse(new TextDecoder().decode(result)))
+}catch{if(id===revision)statusBox.textContent='Deze sleutel past niet. Controleer de code.'}
+}
+</script></body></html>
