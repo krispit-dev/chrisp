@@ -1,0 +1,4 @@
+key*.txt
+private*.json
+*.pdf
+.env*
