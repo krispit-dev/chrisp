@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; form-action 'none'; base-uri 'none'">
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDM2IDM2Ij48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI4IiBmaWxsPSIjMTAxNTE1Ii8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMzggMTggMTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiM3OGQ1YzkiIHN0cm9rZS13aWR0aD0iMS43Ij48ZWxsaXBzZSBjeD0iMTIuNyIgY3k9IjE4IiByeD0iOC43IiByeT0iMTQiLz48ZWxsaXBzZSBjeD0iMTgiIGN5PSIxOCIgcng9IjguNyIgcnk9IjE0Ii8+PGVsbGlwc2UgY3g9IjIzLjMiIGN5PSIxOCIgcng9IjguNyIgcnk9IjE0IiBzdHJva2U9IiNkZmZmM2YiLz48L2c+PC9zdmc+">
 <title>Cipher — persoonlijk profiel</title>
+<link rel="stylesheet" href="cipher-fonts.css" media="screen">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#060c14;color:#f2f7fa;font:16px/1.5 Arial,sans-serif;--a:#87efdc;--line:#22313e;--p:#aab8c6}main{width:min(86%,1180px);margin:auto}header,footer,.row,form,nav,.brand,button{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:92px;border-bottom:1px solid var(--line)}.brand{font-size:23px;letter-spacing:-1px;font-weight:bold;gap:12px}.mark{width:32px;height:32px;position:relative;transform:rotate(38deg)}.mark i{position:absolute;border:1.6px solid var(--a);border-radius:100%;height:100%;width:62%}.mark i:nth-child(2){left:19%}.mark i:last-child{right:0}
 small,footer,.tag{font:11px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--p)}.tag{display:flex;align-items:center;gap:10px}.tag:before{content:'';width:6px;height:6px;background:var(--a);border-radius:100%;box-shadow:0 0 12px var(--a)}
@@ -284,6 +285,16 @@ section{position:relative;display:flex;align-items:center;min-height:clamp(530px
  .cv .sheet:last-child .finalNote h4{font:italic 16pt Georgia,serif;color:#146761;margin-bottom:6pt}
  .cv .sheet:last-child .finalNote p:last-child{font:italic 11pt/1.35 Georgia,serif;margin-top:6pt}
 }
+/* Cipher 1.1 · B */
+@media screen{
+ body{--display:'Bricolage Grotesque',sans-serif;--text:'IBM Plex Sans',Arial,sans-serif;--code:'IBM Plex Mono',monospace;font-family:var(--text)}
+ input,button,.rail button span,#facts span{font-family:var(--text)}
+ small,footer,.tag,.locked article,.locked strong{font-family:var(--code)}
+ .brand{font:700 26px/1.5 var(--display)}
+ h1,h1 em,h2,.closing h2,.closing p:last-child,body:not(.locked) #facts strong,.flowHead strong,.story .answer,.type3 .choices:before,.rail button,.growth{font-family:var(--display);font-weight:500;font-style:normal}
+ h1{line-height:1.04;letter-spacing:-.05em}
+ @media(min-width:761px){h1{font-size:min(6.11vw,88px)}}
+}
 </style>
 <body class="locked"><main>
 <header><div class="brand"><div class="mark"><i></i><i></i><i></i></div>Cipher</div><div class="tools"><div class="tag" id="state">Vergrendeld</div><button id="theme" aria-label="Lichte weergave" aria-pressed="false" title="Wissel licht en donker"></button></div></header>
@@ -336,7 +347,7 @@ glow(x,y,18,'#70ffe588');dot(x,y,2.7,'#caffff');ctx.fillStyle='#abfbffbb';ctx.fi
 }
 function node(tag,str){let n=document.createElement(tag);n.textContent=str;return n}
 function facts(items){$('#facts').replaceChildren(...items.map(([a,b])=>{let el=node('article','');el.append(node('strong',a),node('span',b));return el}))}
-// Fit the actual typeface, including Georgia on Windows and fallback fonts on Linux.
+// Fit the actual typeface, including fallbacks while local fonts load.
 function fitTitle(){
  const title=$('h1'),word=title.querySelector('em')
  title.style.removeProperty('font-size')
@@ -346,6 +357,7 @@ function fitTitle(){
 }
 window.addEventListener('resize',fitTitle)
 document.fonts.ready.then(fitTitle)
+document.fonts.addEventListener('loadingdone',fitTitle)
 $('#theme').onclick=()=>$('#theme').setAttribute('aria-pressed',String(document.body.classList.toggle('paper')))
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 canvas.onpointermove=e=>{
